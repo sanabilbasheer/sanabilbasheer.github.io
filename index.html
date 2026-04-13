@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Sanabil Basheer · AI & Data Science Portfolio</title>
+  <!-- Google Fonts: Inter + Fallback -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ========== HEADER & NAV ========== */
+    .site-header {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #0f3b3a, #1c6b64);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e293b;
+      transition: all 0.2s ease;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #1e6f66;
+      border-bottom-color: #1e6f66;
+      outline: none;
+    }
+
+    /* buttons & hover effects */
+    .btn {
+      display: inline-block;
+      background: #1e6f66;
+      color: white;
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background: #0e544c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(30, 111, 102, 0.25);
+      outline: 2px solid #c3dfda;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1e6f66;
+      color: #1e6f66;
+    }
+
+    .btn-outline:hover {
+      background: #1e6f66;
+      color: white;
+    }
+
+    /* sections */
+    .section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #1e6f66;
+      border-radius: 4px;
+    }
+
+    /* hero / intro */
+    .hero {
+      padding: 3rem 0 2rem 0;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-badge {
+      background: #e0f0ed;
+      color: #14645b;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #0a2e2c;
+    }
+
+    .hero-highlight {
+      color: #1e6f66;
+      border-bottom: 3px solid #bdddd6;
+    }
+
+    .hero-content p {
+      font-size: 1.05rem;
+      color: #2c3f4f;
+      margin: 1rem 0 1.5rem;
+      max-width: 560px;
+    }
+
+    .hero-image {
+      flex: 0.7;
+      text-align: center;
+      background: #e6f4f0;
+      border-radius: 42% 58% 38% 62% / 56% 44% 56% 44%;
+      padding: 1rem;
+    }
+
+    .hero-image img {
+      max-width: 200px;
+      width: 100%;
+      border-radius: 50%;
+      box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+      border: 4px solid white;
+      background: white;
+      object-fit: cover;
+    }
+
+    /* skills grid (technical + soft) */
+    .skills-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .skills-category {
+      flex: 1;
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eef2f8;
+    }
+
+    .skills-category h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1a4e48;
+    }
+
+    .skill-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-tag {
+      background: #f1f5f9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1e293b;
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: #1e6f66;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* project cards (only AluConnect from resume) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.25s;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eef2f6;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.1);
+      border-color: #cde3de;
+    }
+
+    .project-content {
+      padding: 1.6rem;
+    }
+
+    .project-tag {
+      background: #e0f0ed;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+      color: #14645b;
+    }
+
+    .project-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    .project-card p {
+      color: #334155;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .project-link {
+      font-weight: 600;
+      text-decoration: none;
+      color: #1e6f66;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* certifications & achievements row */
+    .cert-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .cert-badge {
+      background: #ffffff;
+      border-radius: 60px;
+      padding: 0.6rem 1.3rem;
+      border: 1px solid #cbdde0;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .cert-badge i {
+      color: #1e6f66;
+    }
+
+    .achievement-list {
+      background: #fef9e8;
+      border-left: 5px solid #1e6f66;
+      padding: 1.2rem 1.5rem;
+      border-radius: 20px;
+      margin: 1.5rem 0;
+    }
+
+    /* contact section */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-details {
+      list-style: none;
+      margin: 1.2rem 0;
+    }
+
+    .contact-details li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-details a {
+      color: #1e293b;
+      text-decoration: none;
+    }
+
+    .contact-details a:hover {
+      color: #1e6f66;
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      background: #eef2f6;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      text-decoration: none;
+      color: #1f3b4c;
+      transition: all 0.2s;
+    }
+
+    .social-icon:hover {
+      background: #1e6f66;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .contact-form {
+      flex: 1;
+      background: white;
+      padding: 1.8rem;
+      border-radius: 28px;
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #1e6f66;
+      box-shadow: 0 0 0 3px rgba(30, 111, 102, 0.2);
+    }
+
+    button[type="submit"] {
+      background: #1e6f66;
+      border: none;
+      width: 100%;
+      padding: 0.8rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      background: #0e2c29;
+      color: #cfe9e4;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 1rem;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 1.2rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .section-title:after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px;
+      }
+
+      .section-title {
+        text-align: center;
+        display: block;
+      }
+
+      .skills-wrapper {
+        flex-direction: column;
+      }
+
+      .contact-flex {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .project-card {
+        margin-bottom: 0;
+      }
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #1e6f66;
+      outline-offset: 3px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="logo">Sanabil<span style="color:#1e6f66;">.AI</span></div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intro / About Me (based on resume summary) -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-graduation-cap"></i> B.Tech AI & Data Science</span>
+            <h1>Sanabil <span class="hero-highlight">Basheer</span></h1>
+            <p>Motivated B.Tech student specializing in Artificial Intelligence and Data Science at Vimal Jyothi Engineering College, Chemperi. Fluent in English with strong communication skills. Passionate about building innovative, real-world applications using AI-driven tools. Seeking an internship or entry-level opportunity to apply and grow skills in AI, data science, and software development.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <a href="#projects" class="btn"><i class="fas fa-code"></i> View Project</a>
+              <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <!-- avatar based on name (accessible) -->
+            <img src="https://ui-avatars.com/api/?background=1e6f66&color=fff&rounded=true&bold=true&size=180&name=Sanabil+B&length=2&fontsize=0.70"
+                 alt="Sanabil Basheer profile avatar - AI student portfolio">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Expertise section (only skills mentioned in resume) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title"><i class="fas fa-cogs"></i> Skills & Expertise</h2>
+        <div class="skills-wrapper">
+          <div class="skills-category">
+            <h3><i class="fas fa-microchip"></i> Technical Skills</h3>
+            <div class="skill-tag-list">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">Artificial Intelligence</span>
+              <span class="skill-tag">Machine Learning concepts</span>
+              <span class="skill-tag">Lovable AI</span>
+              <span class="skill-tag">Mobile App Development</span>
+            </div>
+          </div>
+          <div class="skills-category">
+            <h3><i class="fas fa-users"></i> Soft Skills & Languages</h3>
+            <div class="skill-tag-list">
+              <span class="skill-tag">English (Fluent)</span>
+              <span class="skill-tag">Communication</span>
+              <span class="skill-tag">Problem Solving</span>
+              <span class="skill-tag">Team Collaboration</span>
+              <span class="skill-tag">Time Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Work Experience (only AluConnect from resume - NO extra projects) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title"><i class="fas fa-laptop-code"></i> Project</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-content">
+              <span class="project-tag"><i class="fas fa-mobile-alt"></i> Academic Project · 2026</span>
+              <h3>AluConnect – Aluminium Worker Marketplace App</h3>
+              <p><strong>Built with Lovable AI</strong> — A mobile application connecting aluminium fabrication workers with clients for seamless service hiring. Features include easy service listing, job requests, and real-time work status tracking. Designed to reduce dependency on middlemen and improve transparency in the hiring process. Simplifies hiring skilled workers for construction and fabrication needs.</p>
+              <a href="#" class="project-link" aria-label="View AluConnect project details (demo link)">Project details →</a>
+            </div>
+          </div>
+        </div>
+        <!-- extra note: only AluConnect, no extra projects added -->
+        <div style="background: #eef6f4; border-radius: 24px; padding: 1.2rem 1.6rem; margin-top: 1rem;">
+          <p><i class="fas fa-check-circle" style="color:#1e6f66;"></i> <strong>AluConnect</strong> — developed as part of academic coursework using Lovable AI. Demonstrated real-world mobile app development and problem-solving skills.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Achievements (exactly from resume) -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><i class="fas fa-award"></i> Certifications & Achievements</h2>
+        <div class="cert-grid">
+          <span class="cert-badge"><i class="fas fa-certificate"></i> NASSCOM Digital 101</span>
+          <span class="cert-badge"><i class="fas fa-certificate"></i> Infosys Springboard - Professional Development Program</span>
+        </div>
+        <div class="achievement-list">
+          <i class="fas fa-trophy" style="color:#1e6f66; margin-right: 10px;"></i> <strong>Achievements & Activities:</strong>
+          <ul style="margin-top: 10px; margin-left: 1.5rem;">
+            <li>✓ Completed industry-recognized certifications in technology and digital literacy.</li>
+            <li>✓ Developed a functional real-world mobile application (AluConnect) as part of academic coursework.</li>
+            <li>✓ Strong interpersonal and communication skills demonstrated through collaborative academic projects.</li>
+          </ul>
+        </div>
+        <!-- Education section (exactly from resume) -->
+        <div style="margin-top: 1.8rem; background: white; border-radius: 24px; padding: 1rem 1.6rem; border: 1px solid #e2edf0;">
+          <h3 style="display: flex; gap: 8px; align-items: center;"><i class="fas fa-university"></i> Education</h3>
+          <p><strong>B.Tech in Artificial Intelligence and Data Science</strong> (2025–2029 Expected)<br>Vimal Jyothi Engineering College, Chemperi, Kerala<br>Relevant coursework: Machine Learning, Data Structures, Deep Learning, Python Programming, Database Management.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Information (exactly from resume: phone, email, LinkedIn) -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title"><i class="fas fa-envelope-open-text"></i> Contact Information</h2>
+        <div class="contact-flex">
+          <div class="contact-info">
+            <p style="margin-bottom: 1rem;">Open to internships and entry-level opportunities in AI, data science, and software development.</p>
+            <ul class="contact-details">
+              <li><i class="fas fa-phone-alt" style="color:#1e6f66; width: 24px;"></i> <a href="tel:+918590045161">+91 85900 45161</a></li>
+              <li><i class="fas fa-envelope" style="color:#1e6f66;"></i> <a href="mailto:sanabilbasheer@gmail.com">sanabilbasheer@gmail.com</a></li>
+              <li><i class="fab fa-linkedin" style="color:#1e6f66;"></i> <a href="https://www.linkedin.com/in/sanabil-basheer-36718a384/">LinkedIn: Sanabil Basheer</a></li>
+              <li><i class="fas fa-map-marker-alt" style="color:#1e6f66;"></i> Vimal Jyothi Engineering College, Chemperi, Kannur</li>
+            </ul>
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/sanabil-basheer-36718a384/" class="social-icon" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+              <a href="https://github.com/sanabilbasheer/" class="social-icon" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.85rem; color: #475569;"><i class="fas fa-check-circle"></i> Declaration: The information furnished above is true and correct to the best of my knowledge.</p>
+          </div>
+          <!-- Interactive contact form (simple demo) -->
+          <div class="contact-form">
+            <h3 style="margin-bottom: 1rem; font-weight: 600;">Send a message ✨</h3>
+            <form id="contactForm" action="#" method="post">
+              <div class="form-group">
+                <input type="text" id="fullname" placeholder="Your name" required aria-label="Full name">
+              </div>
+              <div class="form-group">
+                <input type="email" id="emailInput" placeholder="Email address" required aria-label="Email">
+              </div>
+              <div class="form-group">
+                <textarea id="messageInput" rows="3" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn">Send Message <i class="fas fa-paper-plane"></i></button>
+              <p style="font-size: 0.7rem; margin-top: 0.8rem; text-align: center;">🔹 Interactive demo – portfolio showcase</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Sanabil Basheer — AI & Data Science Portfolio | Vimal Jyothi Engineering College, Chemperi, Kannur</p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem;">Built with semantic HTML, responsive CSS, accessibility-first design. All information based on official resume.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive script: form handling + smooth scroll -->
+  <script>
+    (function() {
+      // Smooth scroll for all anchor links
+      const allLinks = document.querySelectorAll('a[href^="#"]');
+      allLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const hash = this.getAttribute('href');
+          if (hash === "#" || hash === "") return;
+          const target = document.querySelector(hash);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Contact form interactive feedback (accessible)
+      const form = document.getElementById('contactForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('fullname')?.value.trim();
+          const email = document.getElementById('emailInput')?.value.trim();
+          const message = document.getElementById('messageInput')?.value.trim();
+          if (!name || !email || !message) {
+            alert("📝 Please fill in all fields before sending.");
+          } else if (!email.includes('@')) {
+            alert("✉️ Please enter a valid email address.");
+          } else {
+            alert(`✨ Thanks ${name}! Your message has been received. I'll get back to you soon. (Demo portfolio interaction)`);
+            form.reset();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
